@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="zh-Hant">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="鮑圓鵬的影像履歷。觀看職場成長 AI 短劇，探索分鏡、聲畫節奏與動作連戲。">
+  <title>鮑圓鵬｜影像履歷</title>
+  <style>
+    * {
+      box-sizing: border-box
+    }
+
+    html {
+      background: #0b0e17;
+      color: #f5f1e9;
+      font: 16px/1.7 Inter, "PingFang TC", "Microsoft JhengHei", sans-serif
+    }
+
+    body {
+      margin: 0
+    }
+
+    main,
+    header,
+    footer {
+      width: min(90%, 1160px);
+      margin: auto
+    }
+
+    header,
+    footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1.1rem 0
+    }
+
+    header {
+      border-bottom: 1px solid #424143
+    }
+
+    nav {
+      display: flex;
+      gap: 1.5rem
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none
+    }
+
+    a:hover {
+      text-decoration: underline
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible {
+      outline: 3px solid #bcc4ff;
+      outline-offset: 4px
+    }
+
+    .brand {
+      font: small-caps 600 1.25rem Georgia, serif;
+      letter-spacing: .06em
+    }
+
+    .small,
+    dt {
+      color: #b1baf8;
+      font: .85rem/1.7 monospace;
+      letter-spacing: .09em
+    }
+
+    .mast {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 2.6rem 0 1.7rem
+    }
+
+    .mast p,
+    h1,
+    h2,
+    h3,
+    p,
+    dl,
+    dd {
+      margin: 0
+    }
+
+    h1 {
+      font: normal clamp(2rem, 5vw, 4.5rem)/1.2 Georgia, "Songti TC", "PMingLiU", serif;
+      letter-spacing: .04em
+    }
+
+    h2 {
+      font: normal clamp(1.7rem, 3.5vw, 3rem)/1.5 Georgia, "PMingLiU", serif
+    }
+
+    .stage {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      background: #191b23;
+      aspect-ratio: 16/9;
+      border: 1px solid #434048
+    }
+
+    .cover {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: radial-gradient(ellipse at 82% 46%, #5e6392 0%, #28364e 28%, #111726 65%, #090d18 100%)
+    }
+
+    .window {
+      position: absolute;
+      inset: -15% -7% 5% 29%;
+      transform: perspective(680px) rotateY(-26deg) rotateZ(-8deg);
+      background: repeating-linear-gradient(90deg, transparent 0 19%, #0f192c 19% 20%), repeating-linear-gradient(0deg, #8793ae1a 0 45%, #9ea9d04a 45% 46%, transparent 46% 50%);
+      border-top: 5px solid #d2dcff;
+      box-shadow: 0 -5px 28px #a6b4fb
+    }
+
+    .monitor {
+      position: absolute;
+      right: 6%;
+      bottom: 14%;
+      width: 37%;
+      height: 40%;
+      border-radius: 3px;
+      transform: skewY(-6deg);
+      background: linear-gradient(145deg, #232d45, #101522 68%);
+      border-top: 3px solid #929ccd;
+      box-shadow: -9px 16px 30px #090c18
+    }
+
+    .monitor:after {
+      content: "";
+      position: absolute;
+      left: 47%;
+      top: 100%;
+      width: 8%;
+      height: 35%;
+      background: #101522
+    }
+
+    .second {
+      right: 45%;
+      width: 30%;
+      bottom: 10%;
+      height: 37%
+    }
+
+    .shade {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, #090d18ed, transparent 90%), linear-gradient(0deg, #090d18cc, transparent 55%)
+    }
+
+    .caption {
+      position: absolute;
+      left: 5%;
+      bottom: 9%;
+      right: 5%
+    }
+
+    .caption h2 {
+      font-size: clamp(2.3rem, 6vw, 5.3rem);
+      letter-spacing: .07em
+    }
+
+    .caption p {
+      color: #e4e7f8
+    }
+
+    .button {
+      display: inline-block;
+      margin-top: 1rem;
+      padding: .55rem 1rem;
+      background: #cad1ff;
+      color: #241d1c;
+      border: 0;
+      border-radius: 2px;
+      cursor: pointer;
+      font: inherit
+    }
+
+    .stage video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      background: #090a0c
+    }
+
+    details {
+      margin: .8rem 0;
+      color: #d4ccc3
+    }
+
+    summary {
+      cursor: pointer;
+      width: fit-content
+    }
+
+    input {
+      max-width: 100%
+    }
+
+    .story,
+    .profile {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 2rem;
+      padding: 3rem 0;
+      border-bottom: 1px solid #424143
+    }
+
+    .story blockquote {
+      font: normal clamp(1.4rem, 3vw, 2.2rem)/1.6 Georgia, "PMingLiU", serif;
+      margin: 0 0 .7rem;
+      color: #c6caff
+    }
+
+    .tech {
+      padding: 3rem 0;
+      border-bottom: 1px solid #424143
+    }
+
+    .tech dl {
+      margin-top: 1.5rem
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 2rem;
+      padding: 1.1rem 0;
+      border-top: 1px solid #36353b
+    }
+
+    dt {
+      color: #f2e9dc;
+      font-family: inherit;
+      font-size: 1.05rem;
+      font-weight: 600;
+      line-height: 1.6;
+      letter-spacing: .02em
+    }
+
+    dd,
+    .profile p,
+    .story p {
+      color: #d1cbd0
+    }
+
+    footer {
+      color: #bbb2af
+    }
+
+    [hidden] {
+      display: none !important
+    }
+
+    @media(max-width:650px) {
+      nav {
+        gap: .8rem
+      }
+
+      .brand {
+        font-size: 1rem
+      }
+
+      .mast,
+      .story,
+      .profile,
+      .row {
+        display: block
+      }
+
+      .mast {
+        padding: 1.7rem 0 1rem
+      }
+
+      .mast>p {
+        margin-top: .5rem
+      }
+
+      .story,
+      .tech,
+      .profile {
+        padding: 1.6rem 0
+      }
+
+      .story h2,
+      .profile h2 {
+        margin-bottom: .7rem
+      }
+
+      .caption {
+        bottom: 7%
+      }
+
+      .caption h2 {
+        line-height: 1.15
+      }
+
+      .caption p {
+        font-size: .85rem
+      }
+
+      .button {
+        margin-top: .55rem;
+        padding: .35rem .8rem
+      }
+
+      .row dt {
+        margin-bottom: .25rem
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header><a class="brand" href="#film">Yuanpeng Bao</a>
+    <nav aria-label="主要導覽"><a href="#film">作品</a><a href="#craft">製作技術</a><a href="#resume">履歷</a></nav>
+  </header>
+  <main>
+    <section id="film">
+      <div class="mast">
+        <div><span class="small">CINEMATIC RÉSUMÉ</span>
+          <h1>鮑圓鵬的影像履歷</h1>
+        </div>
+        <p>分鏡設計 ／ AI 影像製作</p>
+      </div>
+      <div class="stage">
+        <div class="cover" id="cover">
+          <div class="window"></div>
+          <div class="monitor second"></div>
+          <div class="monitor"></div>
+          <div class="shade"></div>
+          <div class="caption"><span class="small">RE:ORIGIN　／　重構：命運之外</span>
+            <h2>系統崩解</h2>
+            <p>職場成長短劇</p><button class="button" id="play">播放片段</button>
+          </div>
+        </div><video id="video" controls playsinline preload="metadata" aria-label="系統崩解 作品片段" hidden></video>
+      </div>
+      <p id="status" role="status"></p>
+      <details id="preview">
+        <summary>本機 MP4 試映</summary><label>選擇影片（僅在此裝置播放） <input id="picker" type="file" accept="video/mp4,.mp4"></label>
+      </details>
+    </section>
+    <section class="story">
+      <div><span class="small" lang="en">DIRECTOR’S NOTE</span>
+        <h2>演出筆記</h2>
+      </div>
+      <div>
+        <blockquote>「你為什麼又把它加上去？」</blockquote>
+        <p>昨天，主管要他把功能補回。今天，前輩問他為什麼加回去。這一鏡停在他握滑鼠的手上：手先停住，準備好的回答也跟著停住。等觀眾讀到他的錯愕，才切入主觀世界的吶喊。</p>
+      </div>
+    </section>
+    <section class="tech" id="craft"><span class="small" lang="en">PRODUCTION CREDITS</span>
+      <h2>本片使用的技術</h2>
+      <dl>
+        <div class="row">
+          <dt>分鏡與演員走位</dt>
+          <dd>固定鏡頭前，前端前輩從左側走進，後端前輩從右側走進。主角坐在兩台螢幕之間，兩方要求在同一構圖中施加壓力。</dd>
+        </div>
+        <div class="row">
+          <dt>Google Vids ／ Gemini Omni Flash</dt>
+          <dd>以辦公室參考影格編寫逐鏡英文生成指令，指定角色入鏡方向、停筆時機，以及螢幕遮住身體的範圍。</dd>
+        </div>
+        <div class="row">
+          <dt>影格比對與美術連戲</dt>
+          <dd>抽查候選片段的開頭、中段與結尾，比對雙螢幕背板、天花板長條燈與主角景別，定位生成後的構圖漂移。</dd>
+        </div>
+        <div class="row">
+          <dt>CapCut 剪輯規劃</dt>
+          <dd>以 30 fps 時間軸安排主觀吶喊、空間碎裂與聲音中斷的切點。以全幕劇本為剪輯目標，頁首供觀看實際匯出的片段。</dd>
+        </div>
+      </dl>
+    </section>
+    <section class="profile" id="resume">
+      <div><span class="small">PROFILE</span>
+        <h2>鮑圓鵬</h2>
+      </div>
+      <div>
+        <h3>遊戲影像與動畫演出</h3>
+        <p>將職場經驗改編為原創短劇，專注鏡頭節奏、角色表演與動作連戲。具 Java／Spring Boot、Vue 全端開發經驗。</p>
+        <p>國立高雄第一科技大學・資訊管理所碩士</p>
+      </div>
+    </section>
+  </main>
+  <footer><span>鮑圓鵬 ｜ 影像作品集</span><a href="#film">回到作品</a></footer>
+  <script>
+    // 正式上線時，填入可直接播放的 HTTPS MP4 網址或相對路徑，例如 ./film.mp4。
+    const filmUrl = "";
+    const video = document.getElementById("video");
+    const cover = document.getElementById("cover");
+    const play = document.getElementById("play");
+    const picker = document.getElementById("picker");
+    const preview = document.getElementById("preview");
+    const statusText = document.getElementById("status");
+    let localUrl = "";
+    function showFilm(url) {
+      statusText.textContent = "";
+      video.src = url;
+      cover.hidden = true;
+      video.hidden = false;
+      video.play().catch(() => {
+        if (!video.error) statusText.textContent = "請使用播放器的播放鍵開始觀看。";
+      });
+    }
+    if (filmUrl) preview.hidden = true;
+    else play.textContent = "選擇 MP4 試映";
+    play.addEventListener("click", () => {
+      if (filmUrl) showFilm(filmUrl);
+      else picker.click();
+    });
+    picker.addEventListener("change", () => {
+      const file = picker.files[0];
+      if (!file) return;
+      const previous = localUrl;
+      localUrl = URL.createObjectURL(file);
+      showFilm(localUrl);
+      if (previous) URL.revokeObjectURL(previous);
+      picker.value = "";
+    });
+    video.addEventListener("error", () => {
+      video.hidden = true;
+      cover.hidden = false;
+      statusText.textContent = "影片無法播放，請確認影片網址或 MP4 編碼。";
+    });
+  </script>
+</body>
+
+</html>
