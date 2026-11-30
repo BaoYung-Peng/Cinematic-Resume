@@ -1,77 +1,42 @@
 <script setup lang="ts">
 import { PRODUCTION_CREDITS } from "../config/screening";
+
+const statusClasses = {
+  已執行: "text-[#C3CCFF]",
+  剪輯規劃: "text-[#DFCBA5]",
+  後續規劃: "text-[#ADB5CD]",
+};
 </script>
 
 <template>
-  <section
-    id="craft"
-    aria-labelledby="craft-heading"
-    class="scroll-mt-20 border-t border-[#222738] py-12 sm:py-16 lg:py-20"
-  >
-    <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-      <div>
-        <p class="font-[family-name:var(--font-mono-code)] text-xs tracking-[0.14em] text-[#9BA6E8]">
-          Production Credits
-        </p>
-        <h2
-          id="craft-heading"
-          class="mt-2 font-[family-name:var(--font-serif-display)] text-2xl font-semibold tracking-[0.04em] text-[#F2EFE9] sm:text-3xl"
-        >
-          本片製作技術
-        </h2>
-      </div>
+  <section id="craft" aria-labelledby="craft-heading" class="portfolio-section">
+    <p lang="en" class="section-kicker">Production Breakdown</p>
+    <h2 id="craft-heading" class="section-heading">本片製作技術</h2>
 
-      <!-- 靜態無框文字說明，清楚區分已執行工作與剪輯規劃 -->
-      <p class="text-xs text-[#9BA4C2]">
-        已執行工作 01–03
-        <span aria-hidden="true" class="mx-2 text-[#4A5372]">
-          ·
-        </span>
-        剪輯規劃 04（以全幕劇本為目標）
-      </p>
-    </div>
-
-    <dl class="mt-8 border-b border-[#1E2334]">
-      <div
-        v-for="item in PRODUCTION_CREDITS"
-        :key="item.index"
-        class="grid gap-5 border-t border-[#1E2334] py-7 lg:grid-cols-12 lg:gap-12"
-      >
-        <!-- 左側：序號、技術名稱與明確的執行／規劃狀態文字（無膠囊） -->
-        <dt class="lg:col-span-4">
-          <div class="flex items-baseline gap-3">
-            <span class="font-[family-name:var(--font-mono-code)] text-xs tabular-nums text-[#7F8AC8]">
+    <table aria-labelledby="craft-heading" class="mt-7 w-full table-fixed border-collapse text-left">
+      <thead class="border-b border-[#38415A] text-sm text-[#9FA8C7]">
+        <tr>
+          <th scope="col" class="w-[36%] py-3 pr-2 font-medium sm:w-[32%] sm:pr-6">製作項目</th>
+          <th scope="col" class="py-3 pr-2 font-medium sm:pr-6">內容</th>
+          <th scope="col" class="w-[4.5rem] py-3 text-right font-medium sm:w-28">製作狀態</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-[#242A3C] border-b border-[#242A3C]">
+        <tr v-for="item in PRODUCTION_CREDITS" :key="item.index" class="align-top">
+          <th scope="row" class="py-4 pr-2 text-sm font-semibold leading-relaxed sm:py-5 sm:pr-6 sm:text-base">
+            <span class="mr-2 font-[family-name:var(--font-mono-code)] text-xs font-normal tabular-nums text-[#9BA6E8]">
               {{ item.index }}
             </span>
-            <span class="text-base font-semibold tracking-[0.02em] text-[#F2EFE9]">
-              {{ item.title }}
-            </span>
-          </div>
-
-          <p
-            class="mt-2 pl-7 font-[family-name:var(--font-mono-code)] text-xs tracking-[0.06em]"
-            :class="item.status === '剪輯規劃' ? 'text-[#D8C79E]' : 'text-[#9BA6E8]'"
-          >
-            階段標示：{{ item.status }}
-          </p>
-        </dt>
-
-        <!-- 右側：核心作法 + 本片實例 -->
-        <dd class="space-y-4 lg:col-span-8">
-          <p class="max-w-[68ch] text-base leading-[1.8] text-[#D6DAE6]">
+            {{ item.title }}
+          </th>
+          <td class="py-4 pr-2 text-sm leading-relaxed text-[#C5CADB] [overflow-wrap:anywhere] sm:py-5 sm:pr-6 sm:text-base">
             {{ item.summary }}
-          </p>
-
-          <div class="border-t border-[#171C2B] pt-3.5">
-            <p class="text-xs font-medium tracking-[0.06em] text-[#9BA6E8]">
-              {{ item.exampleLabel }}
-            </p>
-            <p class="mt-1.5 max-w-[68ch] text-sm leading-[1.75] text-[#A5ACC2]">
-              {{ item.example }}
-            </p>
-          </div>
-        </dd>
-      </div>
-    </dl>
+          </td>
+          <td class="py-4 text-right text-sm font-medium leading-relaxed whitespace-nowrap sm:py-5" :class="statusClasses[item.status]">
+            {{ item.status }}
+          </td>
+        </tr>
+      </tbody>
+    </table>
   </section>
 </template>

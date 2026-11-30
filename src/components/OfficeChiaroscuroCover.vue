@@ -25,8 +25,6 @@ const showOfficialStill = computed(() => Boolean(props.stillImageUrl && failedUr
       viewBox="0 0 1600 900"
       preserveAspectRatio="xMidYMid slice"
       class="h-full w-full select-none"
-      role="img"
-      aria-label="崩解 辦公室明暗示意畫面：冷白長條燈、玻璃隔間、深色雙螢幕背板與坐在兩側壓力之間的新人"
     >
       <defs>
         <!-- 深邃暗部空間底層 -->

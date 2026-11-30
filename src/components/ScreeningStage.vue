@@ -47,7 +47,7 @@ defineExpose({ startPlayback });
     <div class="flex flex-col gap-1.5 pt-4 pb-4 sm:flex-row sm:items-end sm:justify-between sm:pt-6 sm:pb-5">
       <div>
         <p class="font-[family-name:var(--font-mono-code)] text-xs tracking-[0.14em] text-[#9BA6E8]">
-          {{ FILM_META.pageKicker }}
+          {{ FILM_META.screeningLabel }}
         </p>
         <h1
           id="film-heading"

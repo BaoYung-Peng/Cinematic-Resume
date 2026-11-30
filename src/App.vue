@@ -49,7 +49,7 @@ function handleHeaderAction() {
             class="min-h-[40px] cursor-pointer rounded-[2px] border border-[#3B4463] bg-[#111626] px-4 py-2 text-xs font-medium tracking-[0.04em] text-[#E4E8FF] transition-colors duration-150 hover:border-[#8C99FF] hover:bg-[#182038] whitespace-nowrap shrink-0"
             @click="handleHeaderAction"
           >
-            放映片段
+            重新整理頁面
           </button>
         </div>
       </div>

@@ -22,12 +22,24 @@
   }
 
   a:focus-visible,
-  button:focus-visible,
-  summary:focus-visible,
-  input:focus-visible {
+  button:focus-visible {
     outline: 2px solid #b5bfff;
     outline-offset: 3px;
     border-radius: 2px;
+  }
+}
+
+@layer components {
+  .portfolio-section {
+    @apply scroll-mt-8 border-t border-[#222738] py-12 sm:py-16 lg:py-20;
+  }
+
+  .section-kicker {
+    @apply font-[family-name:var(--font-mono-code)] text-xs tracking-[0.13em] text-[#A8B3F0];
+  }
+
+  .section-heading {
+    @apply mt-2 font-[family-name:var(--font-serif-display)] text-2xl font-semibold tracking-[0.03em] text-[#F2EFE9] sm:text-3xl;
   }
 }
 
