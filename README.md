@@ -15,9 +15,9 @@ npm.cmd run dev
 
 ## 影片來源
 
-播放器預設讀取 `public/video/Re_Origin.mp4`。正式建置時，Vite 會將影片複製到 `dist/video/Re_Origin.mp4`。
+播放器預設從 Vercel Blob 載入影片，並使用 `public/images/cover.jpg` 作為播放器封面。
 
-影片透過 Git LFS 追蹤。複製專案後，可使用 `git lfs pull` 下載影片。
+若需要取得 Git LFS 中的本機影片備份，可使用 `git lfs pull`。
 
 若需要更換影片或封面，可將 `.env.example` 複製為 `.env.local`，再分別設定 `VITE_FILM_URL` 或 `VITE_STILL_IMAGE_URL`。
 

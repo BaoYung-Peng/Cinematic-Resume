@@ -4,7 +4,7 @@ import { Film, Play, RotateCcw } from "@lucide/vue";
 import { FILM_META, SCREENING_CONFIG } from "../config/screening";
 import OfficeChiaroscuroCover from "./OfficeChiaroscuroCover.vue";
 
-const { filmUrl: filmHref, stillImageUrl } = SCREENING_CONFIG;
+const { filmUrl: filmHref, posterUrl, stillImageUrl } = SCREENING_CONFIG;
 const stillAlt = `${FILM_META.seriesTitle} ${FILM_META.episodeTitle} 正式劇照`;
 const video = useTemplateRef<HTMLVideoElement>("video");
 const isPlayingView = ref(false);
@@ -101,11 +101,12 @@ defineExpose({ startPlayback });
         v-show="isPlayingView"
         ref="video"
         :src="filmHref"
+        :poster="posterUrl"
         :aria-label="FILM_META.videoAriaLabel"
         class="absolute inset-0 h-full w-full bg-[#05060A]"
         controls
         playsinline
-        preload="none"
+        preload="metadata"
         @playing="statusMessage = ''"
         @error="handleVideoError"
       ></video>

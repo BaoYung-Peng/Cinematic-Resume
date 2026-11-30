@@ -1,9 +1,11 @@
 /**
- * Vite 會提供 public/video/Re_Origin.mp4 給播放器使用。
+ * 播放器預設使用 Vercel Blob 上的正片與 public/images/cover.jpg。
  * 可透過 VITE_FILM_URL 指定其他影片，或透過 VITE_STILL_IMAGE_URL 提供正式劇照。
  */
 export const SCREENING_CONFIG = {
-  filmUrl: import.meta.env.VITE_FILM_URL?.trim() || `${import.meta.env.BASE_URL}video/Re_Origin.mp4`,
+  filmUrl: import.meta.env.VITE_FILM_URL?.trim() ||
+    "https://ub7bjde3kbbvr4xz.public.blob.vercel-storage.com/Re_Origin.mp4",
+  posterUrl: `${import.meta.env.BASE_URL}images/cover.jpg`,
   stillImageUrl: import.meta.env.VITE_STILL_IMAGE_URL?.trim() || "",
 } as const;
 
@@ -120,7 +122,7 @@ export const CREATOR_PROFILE = {
     },
     {
       label: "工程背景",
-      value: "Java ／ Spring Boot、Vue 全端開發，能與遊戲與技術美術管線協作",
+      value: "Java ／ Spring Boot、Vue 全端開發、Git 版本控制、CI/CD 自動化部署",
     },
   ],
 } as const;
